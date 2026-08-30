@@ -1,0 +1,10 @@
+# IDE ve Derleme Çıktıları
+.idea/
+cmake-build-debug/
+cmake-build-release/
+oldasio
+
+# Olası derleme artıkları
+*.exe
+*.obj
+*.o
