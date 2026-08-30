@@ -72,7 +72,6 @@ void lankesfi::kesifleridinle() {
 
             for (const auto& ipmiz: kendi_ipimiz) {
                 if (ipmiz == gelenip) {
-                    log_yaz("Kendimize keşif atmışız");
                     ip_gecerli_mi = false;
                 } else {
                     ip_gecerli_mi = true;
@@ -92,7 +91,7 @@ void lankesfi::kesifleridinle() {
                 if (!vector_iceriyor_mu(kesfedilen_ipler, gelenip)) {
 
                     kesfedilen_ipler.push_back(gelenip);
-                    log_yaz(std::format("{} başka bir bilgisayar ve listeye eklendi.", gelenip));
+                    log_yaz(std::format("{} istemcisi bulundu ve listeye eklendi.", gelenip));
                     std::cout << gelenip << " ile eşlendi." << std::endl;
 
                 }
@@ -107,7 +106,7 @@ void lankesfi::kesifleridinle() {
         aktif_thread_sayisi -= 1;
         if (std::string_view(e.what()).find("receive_from") != std::string_view::npos) {
 
-            log_yaz(std::format("Server çalışmayı durdurdu."));
+            //log_yaz(std::format("Server çalışmayı durdurdu."));
         } else {
             log_yaz(std::format("Server çalışmayı durdurdu. {}", e.what()));
         }
